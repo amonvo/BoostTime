@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:MauiApp1.PageModels"
+             xmlns:controls="clr-namespace:MauiApp1.Pages.Controls"
+             x:Class="MauiApp1.Pages.MainPage"
+             x:DataType="pageModels:MainPageModel"
+             Title="Tvůj typický den">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="18" Padding="24">
+            <Label Text="Tvůj typický den"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#FF6B7A" />
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="{Binding WorkHours, StringFormat='Čas v práci/škole ({0:0} hodin)'}"
+                       FontAttributes="Bold" />
+                <Slider Minimum="1"
+                        Maximum="22"
+                        Value="{Binding WorkHours}"
+                        MinimumTrackColor="#6FB6FF"
+                        MaximumTrackColor="#E8EAF0"
+                        ThumbColor="#2F80ED" />
+
+                <Label Text="{Binding HomeHours, StringFormat='Čas doma ({0:0} hodin)'}"
+                       FontAttributes="Bold" />
+                <Slider Minimum="1"
+                        Maximum="22"
+                        Value="{Binding HomeHours}"
+                        MinimumTrackColor="#52E3C2"
+                        MaximumTrackColor="#E8EAF0"
+                        ThumbColor="#00B894" />
+
+                <Label Text="{Binding SleepHours, StringFormat='Čas spánku ({0:0} hodin)'}"
+                       FontAttributes="Bold" />
+                <Slider Minimum="1"
+                        Maximum="22"
+                        Value="{Binding SleepHours}"
+                        MinimumTrackColor="#A59BFF"
+                        MaximumTrackColor="#E8EAF0"
+                        ThumbColor="#6C5CE7" />
+            </VerticalStackLayout>
+
+            <Label Text="Věnuj si čas a posuň posuvníky." />
+            <Label Text="{Binding RemainingHours, StringFormat='Zbývá {0:0} hodin'}" />
+            <Label Text="Hotovo? Skvělé!" />
+            <Label Text="Takhle vypadá tvůj den:" />
+
+            <Label Text="Tvůj den"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#FF6B7A" />
+
+            <Grid HeightRequest="320" WidthRequest="200" HorizontalOptions="Center" RowSpacing="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <controls:AnimatedBarView Grid.Row="0" Color="#6FB6FF" TargetHeight="{Binding WorkHeight}" />
+                <controls:AnimatedBarView Grid.Row="1" Color="#52E3C2" TargetHeight="{Binding HomeHeight}" />
+                <controls:AnimatedBarView Grid.Row="2" Color="#A59BFF" TargetHeight="{Binding SleepHeight}" />
+            </Grid>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="16">
+                <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                    <BoxView Color="#6FB6FF" WidthRequest="12" HeightRequest="12" />
+                    <Label Text="Práce" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                    <BoxView Color="#52E3C2" WidthRequest="12" HeightRequest="12" />
+                    <Label Text="Domov" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                    <BoxView Color="#A59BFF" WidthRequest="12" HeightRequest="12" />
+                    <Label Text="Spánek" />
+                </HorizontalStackLayout>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
